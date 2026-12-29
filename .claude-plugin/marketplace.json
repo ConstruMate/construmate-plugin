@@ -1,0 +1,19 @@
+{
+  "name": "construmate",
+  "owner": {
+    "name": "ConstruMate",
+    "email": "support@construmate.app",
+    "url": "https://construmate.app"
+  },
+  "metadata": {
+    "description": "The ConstruMate plugin for Claude."
+  },
+  "plugins": [
+    {
+      "name": "construmate",
+      "source": "./construmate",
+      "description": "Price construction and remodeling jobs for US contractors, then write the proposal or change order for the client in English or Spanish.",
+      "category": "business"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "name": "construmate",
+  "displayName": "ConstruMate",
+  "version": "1.0.0",
+  "description": "Price construction and remodeling jobs for US contractors, then write the proposal or change order for the client in English or Spanish.",
+  "author": {
+    "name": "ConstruMate",
+    "email": "support@construmate.app",
+    "url": "https://construmate.app"
+  },
+  "homepage": "https://construmate.app",
+  "repository": "https://github.com/construmate/construmate-plugin",
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": [
+    "construction",
+    "contractor",
+    "estimate",
+    "proposal",
+    "change order",
+    "remodeling",
+    "bid",
+    "takeoff",
+    "spanish"
+  ],
+  "icon": "./icon.png",
+  "privacyPolicyUrl": "https://construmate.app/privacy",
+  "termsOfServiceUrl": "https://construmate.app/terms"
+}
