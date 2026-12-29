@@ -72,19 +72,19 @@ export function regionFor({ city = '', state, zip } = {}) {
 
 /** Works out a quantity such as "2 x (8 + 5) x 8 - 21" or "ceil(100 / 8) + 1". NaN when it is not a calculation. */
 export function calculate(text) {
-  const tokens = text.toLowerCase().replace(/[x×]/g, '*').match(/ceil|\d+(?:\.\d+)?|\.\d+|\S/g) ?? [];
+  const parts = text.toLowerCase().replace(/[x×]/g, '*').match(/ceil|\d+(?:\.\d+)?|\.\d+|\S/g) ?? [];
   let at = 0;
   const factor = () => {
-    const token = tokens[at++] ?? '';
-    if (token === 'ceil') return tokens[at] === '(' ? Math.ceil(factor() - 1e-9) : NaN;
-    if (token !== '(') return /\d/.test(token) ? Number(token) : NaN;
+    const part = parts[at++] ?? '';
+    if (part === 'ceil') return parts[at] === '(' ? Math.ceil(factor() - 1e-9) : NaN;
+    if (part !== '(') return /\d/.test(part) ? Number(part) : NaN;
     const inside = total();
-    return tokens[at++] === ')' ? inside : NaN;
+    return parts[at++] === ')' ? inside : NaN;
   };
   const chain = (next, plus, minus) => {
     let value = next();
-    while (tokens[at] === plus || tokens[at] === minus) {
-      const first = tokens[at++] === plus;
+    while (parts[at] === plus || parts[at] === minus) {
+      const first = parts[at++] === plus;
       const other = next();
       if (plus === '+') value = first ? value + other : value - other;
       else value = first ? value * other : value / other;
@@ -93,7 +93,7 @@ export function calculate(text) {
   };
   const total = () => chain(() => chain(factor, '*', '/'), '+', '-');
   const value = total();
-  return at === tokens.length ? value : NaN;
+  return at === parts.length ? value : NaN;
 }
 /** A quantity as a number. Only money is rounded: a calculation is worth the same as its result typed in. */
 const quantityOf = (qty) => (typeof qty === 'string' ? Number(calculate(qty).toFixed(9)) : qty);

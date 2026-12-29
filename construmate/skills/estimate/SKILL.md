@@ -3,7 +3,6 @@ name: estimate
 description: >-
   Price construction and remodeling jobs for US contractors and turn them into documents the client can sign. Builds a line-item estimate from a book of over 700 items in 41 trades, adjusted for the state or metro area, then writes a proposal or a change order in English or Spanish as a printable page. Use when someone wants to estimate, bid, quote or price a job (bathroom, kitchen, roof, deck, basement, addition, paint, flooring, electrical, plumbing, HVAC or another trade), turn site notes or measurements into a scope of work, write a proposal for a homeowner, or add or remove work after the contract is signed. Also for a presupuesto, cotización, propuesta or orden de cambio.
 compatibility: Needs Node.js 18.3 or later. Works offline.
-allowed-tools: Bash(node "${CLAUDE_SKILL_DIR}/scripts/construmate.mjs" *)
 ---
 
 # Construction estimates

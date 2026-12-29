@@ -39,7 +39,7 @@ The plugin is one skill with one Node.js script and no other dependencies. Node.
 
 The script reads the estimate file Claude writes and your logo if you name one, and it writes the page you ask for. It makes no network requests, stores nothing elsewhere and needs no account. Your conversation with Claude is handled by Claude as usual.
 
-In its default mode, Claude Code asks you before it uses the skill for the first time and before Claude writes or changes the estimate file. Once you agree to the skill, its script runs without asking again, and that includes saving a proposal or change order. The script does not write over a page that exists unless it is run with `--replace`, which Claude is told to use only for a page nobody has received yet.
+In its default mode, Claude Code asks you before it uses the skill for the first time, before Claude writes or changes the estimate file, and before it runs the script. You can tell it not to ask about the script again. The script does not write over a page that exists unless it is run with `--replace`, which Claude is told to use only for a page nobody has received yet.
 
 ## Limits
 
